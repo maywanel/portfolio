@@ -88,3 +88,16 @@ test('journey adapts when viewport height or text size changes', async ({ page }
   await page.addStyleTag({ content: '.journey-stage-body, .journey-stage-lesson { font-size: 32px !important; }' });
   await expect(path).not.toHaveClass(/is-horizontal/);
 });
+
+for (const width of [320, 1440]) {
+  test(`Journey is reachable from the closed homepage header at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.addInitScript(() => localStorage.setItem('portfolio:intro-seen', 'true'));
+    await page.goto('/');
+    const link = page.getByRole('banner').getByRole('link', { name: '1337 Journey' });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.click();
+    await expect(page).toHaveURL(/\/journey-1337\/$/);
+    await expect(page.locator('#journey-title')).toBeVisible();
+  });
+}

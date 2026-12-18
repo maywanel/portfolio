@@ -24,7 +24,7 @@ export default function Home() {
             <p className="about-lead">I like knowing what happens beneath the surface.</p>
             <p>I’m a Software Engineering Student at <strong>1337 Coding School</strong>, part of the 42 Network, in Ben Guerir, Morocco.</p>
             <p>My focus is low-level systems programming, networking, containerization, and backend architecture. I learn by building the pieces, understanding their constraints, and making them work together.</p>
-            <div className="education-line"><span>1337 Coding School</span><span>October 2024 - present</span></div>
+            <div className="education-line"><a className="text-link" href="/journey-1337/">Explore my 1337 journey <ArrowUpRight size={16} aria-hidden="true" /></a><span>October 2024 - present</span></div>
           </Reveal>
         </div>
       </section>

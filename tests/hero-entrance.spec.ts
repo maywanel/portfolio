@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 for (const width of [390, 1440]) {
-  test(`hero sequence follows the one-second wave at ${width}px`, async ({ page }) => {
+  test(`hero sequence follows intro dismissal at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     await expect(page.getByRole('dialog')).toBeFocused();
@@ -10,8 +10,6 @@ for (const width of [390, 1440]) {
     await expect(page.locator('.scroll-ruler')).toBeHidden();
     await expect(page.locator('.hero-portrait')).toHaveCSS('opacity', '0');
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(300);
-    await expect(hero).toHaveAttribute('data-entrance', 'waiting');
     await expect(page.getByRole('dialog')).toHaveCount(0, { timeout: 1800 });
     await expect(hero).toHaveAttribute('data-entrance', 'playing');
     await expect(page.locator('.scroll-ruler')).toBeHidden();

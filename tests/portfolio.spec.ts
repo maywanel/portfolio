@@ -194,9 +194,11 @@ test('magnetic links and project tilt reset after pointer leaves', async ({ page
     await expect(page.getByRole('dialog')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('.intro-overlay')).toHaveCount(0);
-  const button = page.locator('.nav-contact');
+  const button = page.getByRole('banner').getByRole('link', { name: '1337 Journey' });
   await button.hover({ position: { x: 10, y: 10 } });
-  await expect.poll(() => button.evaluate(el => getComputedStyle(el).transform)).not.toBe('matrix(1, 0, 0, 1, 0, 0)');
+  await expect.poll(() => button.evaluate(el => {
+    const m = new DOMMatrix(getComputedStyle(el).transform); return Math.abs(m.m41) + Math.abs(m.m42);
+  })).toBeGreaterThan(0.1);
   await page.mouse.move(5, 5);
   await expect.poll(() => button.evaluate(el => {
     const m = new DOMMatrix(getComputedStyle(el).transform); return Math.abs(m.m41) + Math.abs(m.m42);
@@ -212,7 +214,7 @@ test('reduced motion keeps pointer and parallax effects stationary', async ({ pa
     await expect(page.getByRole('dialog')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('.intro-overlay')).toHaveCount(0);
-  const button = page.locator('.nav-contact');
+  const button = page.getByRole('banner').getByRole('link', { name: '1337 Journey' });
   await button.hover({ position: { x: 10, y: 10 } });
   await expect(button).toHaveCSS('transform', 'none');
   await page.evaluate(() => window.scrollTo({ top: 450, behavior: 'instant' }));

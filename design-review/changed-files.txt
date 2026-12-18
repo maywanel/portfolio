@@ -1,0 +1,41 @@
+M	DESIGN.md
+M	README.md
+M	app/globals.css
+M	app/journey-1337/page.tsx
+M	app/layout.tsx
+M	app/page.tsx
+M	components/capabilities.tsx
+M	components/header.tsx
+M	components/hero.tsx
+D	components/intro-morph.ts
+D	components/intro-overlay.tsx
+D	components/intro-water.ts
+D	components/motion.tsx
+M	components/project-gallery.tsx
+M	components/project-list.tsx
+D	components/scroll-ruler.tsx
+D	components/section-reveal.ts
+D	components/stacking-projects.tsx
+M	index.html
+M	lib/portfolio.ts
+M	package-lock.json
+M	package.json
+D	tests/hero-entrance.spec.ts
+D	tests/intro.spec.ts
+M	tests/portfolio.spec.ts
+D	tests/project-stack.spec.ts
+D	tests/scroll-ruler.spec.ts
+M	tests/viewport-motion.spec.ts
+D	types/jquery-ripples.d.ts
+design-review/after-1440-full.png
+design-review/after-1440-hero.png
+design-review/after-1440-work.png
+design-review/after-390-full.png
+design-review/after-390-hero.png
+design-review/after-390-work.png
+design-review/before-1440-hero.png
+design-review/before-1440-work.png
+design-review/before-390-hero.png
+design-review/before-390-work.png
+design-review/changed-files.txt
+public/cube3d-east.png

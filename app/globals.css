@@ -79,7 +79,8 @@ p { max-width: 65ch; }
 .main-nav { display: flex; align-items: center; gap: 36px; }
 .main-nav > a { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
 .main-nav > a:hover, .main-nav > a[aria-current] { color: var(--paper); text-decoration: underline; }
-.main-nav .nav-contact { color: var(--paper); margin-left: 12px; padding-inline: 24px; }
+.header-inner .journey-shortcut { order: 2; background: #e7ba64; color: var(--bg); }
+.home-header .main-nav { margin-left: auto; }
 .menu-button { display: none; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .button-primary { background: var(--paper); color: var(--bg); }
@@ -250,7 +251,8 @@ p { max-width: 65ch; }
   .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 12px 20px 20px; border-bottom: 1px solid var(--line); }
   .main-nav.is-open { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
   .main-nav > a { padding: 10px; font-size: 16px; }
-  .main-nav .nav-contact { margin: 4px 0 0; justify-content: space-between; padding-inline: 18px; }
+  .header-inner .journey-shortcut { order: 0; margin-left: auto; padding: 8px 14px; min-height: 44px; }
+  .home-header .header-inner { gap: 8px; }
   .hero-backdrop { height: 500px; }
   .hero-display { font-size: 20vw; padding-top: 30px; line-height: .9; }
   .hero-display > span:last-child { margin-top: 10px; }
@@ -578,30 +580,33 @@ p { max-width: 65ch; }
 body:has(.intro-overlay) { overflow: hidden; }
 .intro-overlay { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 9999; overflow: hidden; isolation: isolate; touch-action: none; }
 .intro-surface { position: absolute; inset: 0; background: var(--bg); }
-.intro-morph { grid-area: 1 / 1; width: min(800px, 100vw); height: auto; opacity: 0; transition: opacity 500ms var(--ease-out); }
-.intro-overlay[data-phase="morph"] .intro-morph { opacity: 1; transition: none; }
-.intro-overlay[data-phase="morph"] .intro-name { visibility: hidden; }
-.intro-overlay[data-phase="logo"] .intro-morph { opacity: 0; }
-.intro-water { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; background-size: 100% 100%; opacity: 0; transition: opacity 600ms var(--ease-out); }
-.intro-water[data-active="true"] { opacity: 1; }
 .intro-center { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-.intro-name, .intro-logo { grid-area: 1 / 1; transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
-.intro-name { padding: 24px; font-family: var(--font-display), sans-serif; font-size: min(64px, 8vw); line-height: 1.12; letter-spacing: 0; text-align: center; color: #fffaf0; animation: intro-arrive 800ms var(--ease-out) both; }
-.intro-name span { color: #e7ba64; }
+.intro-name, .intro-logo { grid-area: 1 / 1; transition: opacity 360ms ease-in-out, transform 420ms var(--ease-out); }
+.intro-name { padding: 24px; font-family: var(--font-display), sans-serif; font-size: min(64px, 8vw); line-height: 1.12; letter-spacing: 0; text-align: center; color: #fffaf0; animation: intro-arrive 220ms var(--ease-out); }
+.intro-surname { color: #e7ba64; }
 .intro-logo { width: min(620px, 77.5vw); height: auto; object-fit: contain; mix-blend-mode: screen; opacity: 0; transform: scale(.95); }
-.intro-overlay[data-phase='logo'] .intro-name { animation: none; opacity: 0; transform: scale(1.03); }
+.intro-overlay[data-phase='logo'] .intro-name { animation: none; opacity: 0; transform: scale(.98); }
 .intro-overlay[data-phase='logo'] .intro-logo { opacity: 1; transform: scale(1); }
+.intro-initial svg { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-name { z-index: 1; white-space: nowrap; }
+  .intro-initial { display: inline-block; position: relative; color: transparent; }
+  .intro-initial svg { display: block; position: absolute; left: .06em; top: 50%; margin-top: -.36em; width: calc(100% - .12em); height: .72em; color: #fffaf0; overflow: visible; transform-origin: top left; }
+  .intro-surname svg { color: #e7ba64; }
+  .intro-overlay[data-signature] .intro-name { transform: none; animation: none; opacity: 0; transition: opacity 210ms ease 820ms; }
+  .intro-overlay[data-signature] .intro-initial svg { transform: translate(var(--travel), var(--rise)) scale(var(--grow-x), var(--grow-y)); color: white; transition: transform 820ms cubic-bezier(.42,0,.18,1), color 620ms ease; }
+  .intro-tail { display: inline-block; }
+  .intro-overlay[data-signature] .intro-tail { transform: translateY(.12em); opacity: 0; transition: opacity 220ms ease, transform 240ms ease; }
+  .intro-logo { transform: none; }
+  .intro-overlay[data-signature] .intro-logo { transform: none; opacity: 1; transition: opacity 210ms ease 780ms; }
+}
+.intro-overlay[data-leaving] { opacity: 0; transition: opacity 240ms ease-out; }
 .intro-overlay:focus { outline: none; }
 .intro-instructions { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.intro-wave { position: absolute; z-index: 4; pointer-events: none; width: 0; height: 0; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0; border: 1px solid #f2f0eb70; box-shadow: 0 0 14px 5px #f2f0eb20, inset 0 0 18px 4px #b9b7b025; }
 @keyframes intro-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes intro-depart { 0%, 20% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .intro-name { animation: intro-arrive 180ms ease both; }
   .intro-name, .intro-logo { transform: none !important; transition: opacity 180ms ease; }
-  .intro-water, .intro-wave, .intro-morph { display: none; }
-  .intro-overlay[data-ink='ready'] .intro-name { visibility: visible; }
-  .intro-overlay[data-phase='exit'] { animation: intro-depart 180ms linear forwards; }
 }
 @media print { .intro-overlay { display: none !important; } body:has(.intro-overlay) { overflow: visible; } }
 

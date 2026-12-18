@@ -46,12 +46,12 @@ export function Header() {
         <a className="brand group" href={onHome ? "#top" : "/"} aria-label="Mohamed El Messaadi, back to top" onClick={() => setOpen(false)}>
           <Image className="brand-logo" src="/mylogo.png" alt="Mohamed El Messaadi logo" width={160} height={40} priority />
         </a>
+        {onHome && <MagneticLink className="journey-shortcut button" href="/journey-1337/">1337 Journey</MagneticLink>}
         <button className="menu-button" ref={menuButton} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
           <span>{open ? 'Close' : 'Menu'}</span><span className={`menu-lines ${open ? 'is-open' : ''}`} aria-hidden="true"><i /><i /></span>
         </button>
         <nav id="main-navigation" aria-label="Main navigation" className={`main-nav ${open ? 'is-open' : ''}`}>
           {links.map(({ href, label }) => <a key={href} href={href.startsWith('#') && !onHome ? `/${href}` : href} aria-current={active === href ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
-          <MagneticLink href={"/journey-1337/"} className="nav-contact button button-outline" onClick={() => setOpen(false)}>1337 Journey</MagneticLink>
         </nav>
       </div>
     </header>
