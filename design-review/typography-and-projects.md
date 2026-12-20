@@ -65,3 +65,11 @@ Removed both side stats; the ribbon retains the charcoal background and uses dot
 Restyled `components/shell-demo.tsx` and `app/globals.css` with a desktop terminal title bar, decorative window dots, dark screen, muted green prompt, and inline command input beneath the transcript. The terminal screen scrolls as one region. Command execution is unchanged; no dependencies or animations were added. `index.html` was regenerated.
 
 Production build (including TypeScript), lint, and nine targeted checks passed: command behavior, keyboard interaction, responsive layout, accessibility, and no-JavaScript content. Reviewed screenshots at 320px and 1440px against the anti-slop checklist. Physical-device and Safari checks were not repeated.
+
+## Follow-up: hero particle lettering
+
+Adapted the cursor-reactive lettering from [Johnyvino’s Humanize Design hero](https://johnyvino.com/) to both BACKEND and DEVELOPER. The supplied portrait, layer order, entrance sequence, and absence of scroll parallax are preserved. Static dotted text remains available without JavaScript, on touch devices, and with reduced motion.
+
+Files: `components/hero-word.tsx` (new viewport/pointer-gated component), `components/hero-particles.ts` (new deferred canvas effect), `components/motion.tsx` (use the component), `app/globals.css` (dotted fallback and canvas positioning), `tests/hero-particles.spec.ts` (new interaction/settling/cleanup/touch tests), `DESIGN.md`, this report, and regenerated `index.html`.
+
+Build, lint, TypeScript, and 19 targeted tests passed. Inspected desktop rest/hover and mobile fallback screenshots. Particle sampling and pixel density are bounded; rendering stops when settled. No physical low-end-device frame-rate benchmark or Safari run was performed.

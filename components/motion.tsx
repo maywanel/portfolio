@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import {
   motion, useMotionTemplate, useReducedMotion, useSpring,
 } from 'framer-motion';
+import { HeroWord } from './hero-word';
 import { observeActivity } from './viewport-activity';
 
 const spring = { type: 'spring' as const, duration: 0.5, bounce: 0.2 };
@@ -81,7 +82,7 @@ export function TiltCard({ children, className = '', labelId }: { children: Reac
 export function HeroBackdrop() {
   return <div className="hero-backdrop" aria-hidden="true">
     <div className="hero-type-layer hero-type-back">
-      <div className="hero-word-mask"><div className="hero-display hero-backend">BACKEND</div></div>
+      <div className="hero-word-mask"><HeroWord className="hero-backend">BACKEND</HeroWord></div>
     </div>
     <div className="portrait-frame">
       {/* Preserve the supplied transparent portrait at its original aspect ratio. */}
@@ -89,7 +90,7 @@ export function HeroBackdrop() {
       <img className="hero-portrait" src="/me.png" alt="" width="1080" height="1448" fetchPriority="high" />
     </div>
     <div className="hero-type-layer hero-type-front">
-      <div className="hero-word-mask"><div className="hero-display hero-developer">DEVELOPER</div></div>
+      <div className="hero-word-mask"><HeroWord className="hero-developer">DEVELOPER</HeroWord></div>
     </div>
   </div>;
 }

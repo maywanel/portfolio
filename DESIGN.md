@@ -35,3 +35,7 @@ Click, tap, Enter, Space, or Escape skips the intro. Dismissal restores scrollin
 The completed wave starts a one-time hero sequence: BACKEND and the centered portrait rise together (800/1000ms), DEVELOPER rises in front of the lower torso after 850ms, and supporting copy/navigation fades in after 1650ms. The desktop copy sits below the portrait scene in two columns, stacking on mobile. Reduced motion uses a brief fade; no-JavaScript content stays visible.
 
 The minishell project panel is an interactive browser simulation with a small virtual workspace, quoted arguments, and simple pipes. It supports help, echo, pwd, ls, whoami, cat, wc, and clear. It does not execute native code, access real files, or emulate every POSIX-shell feature.
+
+## Hero particle lettering
+
+BACKEND and DEVELOPER use dotted lettering inspired by the cursor interaction on johnyvino.com. The existing portrait layers, entrance sequence, and scroll position remain intact. A deferred canvas module samples the system-font letters and repels nearby dots from the mouse; the dots ease back to their original positions. Rendering stops after settling, and the shared viewport observer releases the enhancement offscreen or in hidden tabs. Touch and reduced-motion visitors receive static CSS dotted text. No font downloads or animation dependency were added.
