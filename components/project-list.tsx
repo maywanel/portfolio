@@ -1,4 +1,6 @@
-import { Globe, LockSimple, Cube, TerminalWindow } from '@phosphor-icons/react/dist/ssr';
+import { LockSimple } from '@phosphor-icons/react/dist/ssr';
+import { RequestLifecycle, RaycastFrame } from './project-visuals';
+import { ShellDemo } from './shell-demo';
 import { ProjectGallery } from './project-gallery';
 import { projects } from '@/lib/portfolio';
 import { MagneticLink, Reveal, TiltCard } from './motion';
@@ -8,20 +10,9 @@ function ProjectArt({ name }: { name: string }) {
   if (name === 'TaskFlow' || name === 'PageTurner') {
     return <ProjectGallery name={name} />;
   }
-  if (name === 'Webserv') {
-    return <div className="project-art server-art" aria-hidden="true">
-      <div className="server-orbits"><span /><span /><Globe size={104} weight="thin" /></div>
-      <div className="protocol-label"><strong>HTTP/1.1</strong><span>request → multiplex → respond</span></div>
-    </div>;
-  }
-  if (name === 'cube3d' || name === 'minishell') {
-    const graphics = name === 'cube3d';
-    const Icon = graphics ? Cube : TerminalWindow;
-    return <div className="project-art server-art" aria-hidden="true">
-      <div className="server-orbits"><span /><span /><Icon size={104} weight="thin" /></div>
-      <div className="protocol-label"><strong>{graphics ? 'Raycasting' : 'minishell'}</strong><span>{graphics ? 'map → rays → render' : 'parse → pipe → execute'}</span></div>
-    </div>;
-  }
+  if (name === 'Webserv') return <RequestLifecycle />;
+  if (name === 'cube3d') return <RaycastFrame />;
+  if (name === 'minishell') return <ShellDemo />;
   return null;
 }
 
@@ -29,7 +20,7 @@ export function ProjectList() {
   return <section id="work" className="shell section-pad section-anchor" aria-labelledby="work-title">
     <Reveal className="section-heading editorial-heading">
       <h2 id="work-title">Selected <span className="muted-heading">work.</span></h2>
-      <p>Built from first principles. Designed for what comes next.</p>
+      <p>HTTP handling, process execution, rendering, and application backends.</p>
     </Reveal>
     <StackingProjects>
       {projects.map((project, index) => (

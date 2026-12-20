@@ -13,7 +13,7 @@ export function ScrollRuler() {
     const root = document.documentElement;
     const header = document.querySelector<HTMLElement>('.site-header');
     const hero = document.querySelector<HTMLElement>('.hero');
-    // The stats row is the final step of the existing hero choreography.
+    // The quote ribbon is the final step of the existing hero choreography.
     // Follow its real animation lifecycle, including reduced-motion timing.
     const lastEntrance = hero?.querySelector<HTMLElement>('.stats-bar');
     const syncEntrance = () => {

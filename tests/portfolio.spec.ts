@@ -23,7 +23,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920, 2560, 3440, 3840]) {
       expect(hero!.width).toBeLessThanOrEqual(1920);
       expect(header!.x).toBeCloseTo(hero!.x, 0);
       expect(actions!.y + actions!.height).toBeLessThanOrEqual(height);
-      for (const selector of ['.project-content', '.capability', '.about-copy', '.contact-actions']) {
+      for (const selector of ['.project-content', '.skill-row', '.about-copy', '.contact-actions']) {
         for (const element of await page.locator(selector).all()) {
           expect(await element.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
         }
@@ -40,7 +40,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920, 2560, 3440, 3840]) {
       missingAnchors: [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].filter((a) => !document.getElementById(a.hash.slice(1))).map((a) => a.hash),
     }));
     expect(layout.overflow).toBe(false);
-    expect(layout.fonts).toBeGreaterThan(0);
+    expect(layout.fonts).toBe(0);
     expect(layout.emoji).toBe(false);
     expect(layout.missingAnchors).toEqual([]);
     expect(errors).toEqual([]);

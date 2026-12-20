@@ -1,5 +1,6 @@
 import { profile } from '@/lib/portfolio';
 import { HeroBackdrop, MagneticLink } from './motion';
+import { ProcessRibbon } from './process-ribbon';
 
 export function Hero() {
   return (
@@ -27,11 +28,7 @@ export function Hero() {
           <a className="text-link" href="#work">Explore my work</a>
         </div>
       </div>
-      <div className="shell stats-bar" aria-label="Background at a glance">
-        <div><strong>1337</strong><span>Coding School /<br />42 Network</span></div>
-        <div><strong>3+</strong><span>Enterprise-Level<br />Architecture Projects</span></div>
-        <div><strong>C/C++</strong><span>Low-Level<br />Systems Focus</span></div>
-      </div>
+      <ProcessRibbon />
     </section>
   );
 }

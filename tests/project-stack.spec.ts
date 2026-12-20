@@ -85,12 +85,12 @@ const screenshotNames = {
 
 for (const [project, slides] of Object.entries(screenshotNames)) {
   for (const width of [390, 1440]) {
-    test(`${project} arrows overlay and cycle screenshots at ${width}px`, async ({ page }) => {
+    test(`${project} controls stay below and cycle screenshots at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await enter(page);
       const card = page.getByRole('article', { name: project, exact: true });
       await card.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
-      const gallery = page.getByRole('group', { name: `${project} screenshots` });
+      const gallery = page.getByRole('figure', { name: `${project} screenshots` });
       const image = gallery.getByRole('img');
       await expect(image).toHaveAccessibleName(slides[0]);
       const arrowPositions = () => gallery.evaluate(el => Array.from(el.querySelectorAll('button'), button => {
@@ -101,13 +101,13 @@ for (const [project, slides] of Object.entries(screenshotNames)) {
       const screenshot = (await image.boundingBox())!;
       for (const button of await gallery.getByRole('button').all()) {
         const arrow = (await button.boundingBox())!;
-        expect(arrow.x).toBeGreaterThan(screenshot.x);
-        expect(arrow.x + arrow.width).toBeLessThan(screenshot.x + screenshot.width);
-        expect(arrow.y + arrow.height / 2).toBeCloseTo(screenshot.y + screenshot.height / 2, 0);
+        expect(arrow.x).toBeGreaterThanOrEqual(screenshot.x);
+        expect(arrow.x + arrow.width).toBeLessThanOrEqual(screenshot.x + screenshot.width + 1);
+        expect(arrow.y).toBeGreaterThanOrEqual(screenshot.y + screenshot.height);
       }
-      await gallery.getByRole('button', { name: 'Previous screenshot' }).click();
+      await gallery.getByRole('button', { name: `Previous ${project} screenshot` }).click();
       await expect(image).toHaveAccessibleName(slides[slides.length - 1]);
-      const next = gallery.getByRole('button', { name: 'Next screenshot' });
+      const next = gallery.getByRole('button', { name: `Next ${project} screenshot` });
       await next.click();
       await expect(image).toHaveAccessibleName(slides[0]);
       await next.press('Enter');

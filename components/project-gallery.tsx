@@ -35,14 +35,19 @@ export function ProjectGallery({ name }: { name: keyof typeof galleries }) {
     setIndex(current => (current + offset + slides.length) % slides.length);
   }
 
-  return <div className="project-art gallery-art" role="group" aria-label={`${name} screenshots`}>
+  return <figure className="project-art gallery-art" aria-label={`${name} screenshots`}>
     <div className="gallery-stage">
       <div className="gallery-frame">
-        <Image {...slides[index]} />
-        <button type="button" aria-label="Previous screenshot" onClick={() => move(-1)}>←</button>
-        <button type="button" aria-label="Next screenshot" onClick={() => move(1)}>→</button>
+        <Image src={slides[index].src} alt={slides[index].alt} sizes="(max-width: 800px) 90vw, 45vw" />
       </div>
     </div>
-    <span className="sr-only" role="status">{slides[index].alt}</span>
-  </div>;
+    <figcaption className="gallery-caption">
+      <div><strong>{name}</strong><p aria-live="polite">{slides[index].alt}</p></div>
+      <div className="gallery-controls">
+        <button type="button" aria-label={`Previous ${name} screenshot`} onClick={() => move(-1)}>←</button>
+        <span className="gallery-count" aria-label={`Image ${index + 1} of ${slides.length}`}>{index + 1} / {slides.length}</span>
+        <button type="button" aria-label={`Next ${name} screenshot`} onClick={() => move(1)}>→</button>
+      </div>
+    </figcaption>
+  </figure>;
 }
