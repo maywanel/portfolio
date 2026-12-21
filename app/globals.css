@@ -87,7 +87,7 @@ code, pre, kbd, samp, .tag-list, .journey-proof, .journey-tape-copy, .skill-row 
 .menu-button { display: none; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .button-primary { background: var(--paper); color: var(--bg); }
-.button-outline { border-color: #55554e; background: rgb(17 17 16 / .48); color: var(--paper); }
+.button-outline { border-color: #e7ba64; background: rgb(17 17 16 / .48); color: var(--paper); }
 .text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 180ms ease; }
 .text-link:hover { text-decoration-color: currentColor; }
 .hero { position: relative; isolation: isolate; overflow: clip; }
@@ -106,8 +106,7 @@ code, pre, kbd, samp, .tag-list, .journey-proof, .journey-tape-copy, .skill-row 
 .hero-side-note { position: absolute; right: 0; bottom: 90px; width: 180px; z-index: 2; }
 .hero-side-note > p { margin-top: 28px; font-size: 15px; color: var(--muted); }
 .hero-side-note .text-link { margin-top: 18px; font-size: 14px; }
-.availability { display: flex; align-items: center; gap: 9px; font-size: 12px; }
-.availability i { width: 6px; height: 6px; background: #d6d4c7; border-radius: 50%; flex: none; }
+.availability { color: #d8b86a; font-size: 12px; text-shadow: 0 0 10px rgb(216 184 106 / 45%); }
 .editorial-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 56px; }
 .editorial-heading > p { color: var(--muted); font-size: 16px; padding-bottom: 5px; }
 .project-card { position: relative; overflow: hidden; border: 1px solid #363631; border-radius: 16px; background: #191918; height: 100%; transform-origin: center; }

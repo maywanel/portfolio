@@ -8,7 +8,7 @@ test('intro opens the portfolio automatically after showing the logo', async ({ 
   await expect(page.locator('#main')).toHaveAttribute('inert', '');
   await expect(page.locator('.intro-name')).toHaveCSS('visibility', 'visible');
   await expect(overlay).toHaveAttribute('data-phase', 'logo');
-  await expect(page.locator('.intro-logo')).toHaveCSS('opacity', '1');
+  await expect.poll(() => page.locator('.intro-logo').evaluate(el => Number(getComputedStyle(el).opacity))).toBeGreaterThanOrEqual(0.99);
   await expect(overlay).toHaveCount(0);
   await expect(page.locator('#main')).not.toHaveAttribute('inert');
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');

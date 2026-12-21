@@ -9,7 +9,7 @@ export function Hero() {
       <div className="shell hero-stage">
         <div className="hero-copy">
           <div className="hero-identity">
-          <h1 id="hero-title">Mohamed <span>El Messaadi</span></h1>
+          <h1 id="hero-title" style={{ color: '#e7ba64'}}>Mohamed <span>El Messaadi</span></h1>
           <p className="hero-role">{profile.role}</p>
           <p className="hero-location"> {profile.location}</p>
           </div>
@@ -23,7 +23,7 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-side-note">
-          <span className="availability"><i aria-hidden="true" /> Open to internships</span>
+          <span className="availability">Open to internships</span>
           <p>Behind every interface,<br />a system that works.</p>
           <a className="text-link" href="#work">Explore my work</a>
         </div>

@@ -5,7 +5,7 @@ import { observeActivity } from './viewport-activity';
 
 export function ProcessRibbon() {
   const ref = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+  const [paused] = useState(false);
 
   useEffect(() => {
     ref.current!.dataset.motionReady = 'true';
@@ -22,9 +22,6 @@ export function ProcessRibbon() {
           {['Learn', 'Implement', 'Break', 'Fix'].map(word => <b key={word}>{word}<i>+</i></b>)}
         </div>)}
       </div>
-    </div>
-    <div className="shell process-caption"><span>How I work</span>
-      <button type="button" aria-label={paused ? 'Play quote animation' : 'Pause quote animation'} onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
     </div>
   </div>;
 }

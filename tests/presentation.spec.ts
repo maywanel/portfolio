@@ -59,16 +59,12 @@ test('project galleries retain keyboard controls and show uncropped screenshots'
   }
 });
 
-test('quote ribbon pauses offscreen, supports pause, and respects reduced motion', async ({ page }) => {
+test('quote ribbon pauses offscreen and respects reduced motion', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('portfolio:intro-seen', 'true'));
   await page.goto('/');
   const ribbon = page.locator('.stats-process');
   const track = ribbon.locator('.process-track');
   await ribbon.scrollIntoViewIfNeeded();
-  await expect(track).toHaveCSS('animation-play-state', 'running');
-  await page.getByRole('button', { name: 'Pause quote animation' }).click();
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await page.getByRole('button', { name: 'Play quote animation' }).click();
   await expect(track).toHaveCSS('animation-play-state', 'running');
   await page.locator('#contact').scrollIntoViewIfNeeded();
   await expect(track).toHaveCSS('animation-play-state', 'paused');
